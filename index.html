@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plant Disease Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="login-view" id="loginView">
+        <div class="login-media" aria-hidden="true">
+          <div class="leaf-panel">
+            <span class="plant-mark">PlantCare AI</span>
+            <h1>Detect leaf disease before it spreads.</h1>
+            <p>Upload or scan a plant leaf image, view likely disease details, and save previous searches.</p>
+          </div>
+        </div>
+
+        <form class="login-card" id="loginForm">
+          <span class="eyebrow">Secure access</span>
+          <h2>Login with email</h2>
+          <p class="muted">Use your email address to continue to the plant disease detection dashboard.</p>
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+
+          <button class="primary-button" type="submit">Continue</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard hidden" id="dashboard">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Plant Disease Detection</span>
+            <h1>Leaf diagnosis dashboard</h1>
+          </div>
+          <div class="user-strip">
+            <span id="userEmail"></span>
+            <button class="ghost-button" id="logoutButton" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="hero-band">
+          <div>
+            <h2>Upload or scan a plant leaf</h2>
+            <p>
+              The app previews the image, identifies a likely disease from demo data, and gives prevention and
+              treatment steps. Replace the demo classifier with your ML model API when ready.
+            </p>
+          </div>
+          <div class="status-pill">History saved locally</div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="tool-panel">
+            <div class="panel-header">
+              <div>
+                <h3>New detection</h3>
+                <p>Upload a clear leaf image or scan with the camera for automatic disease detection.</p>
+              </div>
+            </div>
+
+            <div class="upload-zone" id="dropZone">
+              <input id="imageUpload" type="file" accept="image/*" />
+              <div class="upload-content">
+                <span class="upload-icon">+</span>
+                <strong>Upload leaf image</strong>
+                <span>PNG, JPG, or camera photo</span>
+              </div>
+            </div>
+
+            <div class="camera-row">
+              <button class="secondary-button" id="scanButton" type="button">Scan with camera</button>
+              <button class="ghost-button" id="captureButton" type="button" disabled>Capture image</button>
+            </div>
+
+            <video class="preview-media hidden" id="cameraPreview" autoplay playsinline></video>
+            <img class="preview-media hidden" id="imagePreview" alt="Uploaded plant leaf preview" />
+
+            <button class="primary-button full-width" id="detectButton" type="button">Scan image and detect disease</button>
+          </section>
+
+          <section class="result-panel" id="resultPanel">
+            <div class="empty-result">
+              <span class="result-icon">leaf</span>
+              <h3>No detection yet</h3>
+              <p>Upload or scan a leaf image to see disease details, prevention, treatment, and saved history.</p>
+            </div>
+          </section>
+
+          <aside class="history-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Previous search history</h3>
+                <p>Your recent plant checks on this browser.</p>
+              </div>
+              <button class="ghost-button" id="clearHistoryButton" type="button">Clear</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
